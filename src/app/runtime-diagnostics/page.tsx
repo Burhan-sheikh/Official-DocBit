@@ -1,0 +1,2 @@
+import { requireUser } from '@/lib/services/auth';
+export default async function Page(){ const user = await requireUser(); return <main className="p-8"><h1 className="text-2xl font-semibold">runtime-diagnostics</h1><p className="mt-4">Authenticated developer backend verification page.</p><pre className="mt-4 rounded bg-slate-900 p-4">{JSON.stringify({ userId: user.id, tool: 'runtime-diagnostics' }, null, 2)}</pre></main> }

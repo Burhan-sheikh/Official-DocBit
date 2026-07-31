@@ -1,0 +1,5 @@
+import crypto from 'node:crypto';
+function safeEqualHex(expected: string, actual: string){ const a = Buffer.from(expected, 'hex'); const b = Buffer.from(actual, 'hex'); return a.length === b.length && crypto.timingSafeEqual(a, b); }
+export function verifyRazorpayPaymentSignature(input:{orderId:string;paymentId:string;signature:string;secret:string}){ const body = `${input.orderId}|${input.paymentId}`; const expected = crypto.createHmac('sha256', input.secret).update(body).digest('hex'); return safeEqualHex(expected, input.signature); }
+export function verifyWebhookSignature(rawBody:string, signature:string, secret:string){ const expected = crypto.createHmac('sha256', secret).update(rawBody).digest('hex'); return safeEqualHex(expected, signature); }
+export function buildRazorpayOrder(input:{amountInr:number;receipt:string;notes?:Record<string,string>}){ if(!Number.isInteger(input.amountInr) || input.amountInr <= 0) throw new Error('Invalid amount'); return { amount: input.amountInr * 100, currency: 'INR', receipt: input.receipt, notes: input.notes ?? {}, payment_capture: 1 }; }

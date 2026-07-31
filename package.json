@@ -1,0 +1,38 @@
+{
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "latest",
+    "@supabase/ssr": "latest",
+    "@supabase/supabase-js": "latest",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@tanstack/react-query": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "bcryptjs": "latest",
+    "clsx": "latest",
+    "framer-motion": "latest",
+    "next": "^15.5.0",
+    "postcss": "^8.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-hook-form": "latest",
+    "tailwind-merge": "latest",
+    "tailwindcss": "^4.1.0",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^15.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

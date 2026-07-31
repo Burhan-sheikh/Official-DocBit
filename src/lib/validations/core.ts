@@ -1,0 +1,12 @@
+import { z } from 'zod';
+export const uuid = z.string().uuid();
+export const email = z.string().email().max(254).toLowerCase();
+export const password = z.string().min(12).max(128).regex(/[A-Z]/).regex(/[a-z]/).regex(/[0-9]/).regex(/[^A-Za-z0-9]/);
+export const slug = z.string().min(3).max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+export const workspaceName = z.string().trim().min(2).max(80);
+export const projectName = z.string().trim().min(2).max(120);
+export const fileName = z.string().trim().min(1).max(240).regex(/^[^\\/:*?"<>|]+$/);
+export const positiveBytes = z.number().int().positive().max(Number.MAX_SAFE_INTEGER);
+export const planCode = z.enum(['free','pro','business']);
+export const projectRole = z.enum(['owner','editor']);
+export const filePermission = z.enum(['private','view_only','view_download','download_only','owner_only']);

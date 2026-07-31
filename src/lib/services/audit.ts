@@ -1,0 +1,2 @@
+export type AuditAction = 'workspace.create'|'workspace.update'|'workspace.delete'|'project.create'|'project.update'|'project.archive'|'project.restore'|'project.delete'|'file.register'|'file.delete'|'share.create'|'share.revoke'|'billing.event';
+export function auditEvent(action: AuditAction, actorId: string, metadata: Record<string, unknown> = {}){ return { action, actorId, metadata, createdAt: new Date().toISOString() }; }

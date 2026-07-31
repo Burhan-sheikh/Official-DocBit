@@ -11,3 +11,4 @@
 ## Tailwind CSS
 
 This project is configured for Tailwind CSS v4. The PostCSS integration must use `@tailwindcss/postcss`, and global styles import Tailwind with `@import "tailwindcss";`. Do not restore the Tailwind v3 `tailwindcss` PostCSS plugin or `@tailwind` directives.
+This file, `package.json`, `postcss.config.mjs`, and `src/app/globals.css` are the canonical Tailwind v4 deployment configuration for conflict resolution.
